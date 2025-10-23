@@ -1,0 +1,278 @@
+/* ===== БОЛЬШИЕ ЭКРАНЫ ===== */
+@media (min-width: 1200px) {
+    :root {
+        --container-width: 1400px;
+    }
+    
+    main {
+        padding: calc(var(--spacing-unit) * 6);
+        padding-top: 120px;
+    }
+    
+    h1 {
+        font-size: 4em;
+    }
+}
+
+/* ===== НОУТБУКИ ===== */
+@media (max-width: 1199px) {
+    main {
+        padding: calc(var(--spacing-unit) * 4);
+        padding-top: 100px;
+    }
+    
+    nav ul {
+        justify-content: space-around;
+    }
+    
+    nav li {
+        margin: 0 var(--spacing-unit);
+    }
+}
+
+/* ===== ПЛАНШЕТЫ ===== */
+@media (max-width: 768px) {
+    :root {
+        --spacing-unit: 6px;
+    }
+    
+    h1 {
+        font-size: 2.5em;
+    }
+    
+    h2 {
+        font-size: 1.8em;
+    }
+    
+    h3 {
+        font-size: 1.3em;
+    }
+    
+    /* Адаптивная навигация */
+    nav ul {
+        flex-direction: column;
+        align-items: stretch;
+        display: none;
+    }
+    
+    nav ul.show {
+        display: flex;
+    }
+    
+    nav li {
+        margin: calc(var(--spacing-unit) * 0.5) 0;
+        text-align: center;
+    }
+    
+    /* Бургер-меню */
+    .burger-menu {
+        display: block;
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 1001;
+        background: var(--primary-color);
+        border: none;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        cursor: pointer;
+        box-shadow: var(--neon-glow);
+    }
+    
+    .burger-menu span {
+        display: block;
+        width: 25px;
+        height: 3px;
+        background: white;
+        margin: 5px auto;
+        transition: all 0.3s ease;
+    }
+    
+    /* Секции */
+    section {
+        padding: calc(var(--spacing-unit) * 3);
+        margin: calc(var(--spacing-unit) * 3) 0;
+    }
+    
+    /* Герой секция */
+    .hero {
+        padding: calc(var(--spacing-unit) * 6) calc(var(--spacing-unit) * 2);
+    }
+    
+    .hero h1 {
+        font-size: 2.8em;
+    }
+}
+
+/* ===== МОБИЛЬНЫЕ УСТРОЙСТВА ===== */
+@media (max-width: 576px) {
+    :root {
+        --spacing-unit: 4px;
+    }
+    
+    h1 {
+        font-size: 2em;
+    }
+    
+    h2 {
+        font-size: 1.5em;
+        border-left: 3px solid var(--emo-pink);
+        padding-left: var(--spacing-unit);
+    }
+    
+    main {
+        padding: calc(var(--spacing-unit) * 2);
+        padding-top: 80px;
+    }
+    
+    /* Упрощенные карточки */
+    .card {
+        padding: calc(var(--spacing-unit) * 2);
+        margin: var(--spacing-unit) 0;
+    }
+    
+    .card:hover {
+        transform: translateY(-3px);
+    }
+    
+    /* Формы */
+    form {
+        padding: calc(var(--spacing-unit) * 2);
+    }
+    
+    input, textarea {
+        padding: calc(var(--spacing-unit) * 1.5);
+    }
+    
+    /* Таблицы */
+    table {
+        font-size: 0.9em;
+    }
+    
+    td {
+        padding: var(--spacing-unit);
+        display: block;
+        width: 100%;
+        text-align: center;
+    }
+    
+    td:first-child {
+        background: rgba(255, 107, 157, 0.2);
+        font-weight: bold;
+        border-bottom: none;
+    }
+    
+    /* Списки */
+    ul, ol {
+        margin-left: calc(var(--spacing-unit) * 2);
+    }
+    
+    ul li::before {
+        left: -20px;
+    }
+    
+    /* Герой секция для мобильных */
+    .hero {
+        padding: calc(var(--spacing-unit) * 4) var(--spacing-unit);
+    }
+    
+    .hero h1 {
+        font-size: 2.2em;
+    }
+    
+    .hero p {
+        font-size: 1.1em;
+    }
+    
+    /* Уменьшаем декорации на мобильных */
+    .emo-decoration {
+        font-size: 1.5em;
+        margin: calc(var(--spacing-unit) * 2) 0;
+    }
+}
+
+/* ===== ОЧЕНЬ МАЛЕНЬКИЕ ЭКРАНЫ ===== */
+@media (max-width: 320px) {
+    h1 {
+        font-size: 1.8em;
+    }
+    
+    h2 {
+        font-size: 1.3em;
+    }
+    
+    nav a {
+        padding: var(--spacing-unit) calc(var(--spacing-unit) * 1.5);
+        font-size: 0.8em;
+    }
+    
+    .burger-menu {
+        width: 40px;
+        height: 40px;
+        top: 15px;
+        right: 15px;
+    }
+}
+
+/* ===== ПОРТРЕТНАЯ ОРИЕНТАЦИЯ ===== */
+@media (max-height: 500px) and (orientation: landscape) {
+    header {
+        position: static;
+    }
+    
+    main {
+        padding-top: calc(var(--spacing-unit) * 2);
+    }
+    
+    .hero {
+        padding: calc(var(--spacing-unit) * 4) calc(var(--spacing-unit) * 2);
+    }
+}
+
+/* ===== ТЕМНАЯ ТЕМА ПО УМОЛЧАНИЮ ===== */
+@media (prefers-color-scheme: light) {
+    /* Сохраняем эмо-стиль даже в светлой теме */
+    body {
+        background: linear-gradient(135deg, #ff6b9d, #8a2be2);
+        color: #333;
+    }
+    
+    section, .card {
+        background: rgba(255, 255, 255, 0.9);
+    }
+}
+
+/* ===== ВЫСОКОКОНТРАСТНЫЙ РЕЖИМ ===== */
+@media (prefers-contrast: high) {
+    :root {
+        --primary-color: #ff0066;
+        --accent-color: #00ccff;
+        --text-color: #000000;
+        --background-color: #ffffff;
+    }
+    
+    body {
+        background: var(--background-color);
+    }
+}
+
+/* ===== АНИМАЦИИ ДЛЯ МОБИЛЬНЫХ (упрощенные) ===== */
+@media (max-width: 768px) {
+    .card:hover {
+        transform: translateY(-3px);
+    }
+    
+    img:hover {
+        transform: scale(1.02);
+    }
+    
+    /* Отключаем сложные анимации на слабых устройствах */
+    @media (prefers-reduced-motion: reduce) {
+        * {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}

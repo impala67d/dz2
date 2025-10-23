@@ -1,0 +1,346 @@
+:root {
+    /* цветовая схема */
+    --primary-color: #ff6b9d;       
+    --secondary-color: #8a2be2;     
+    --accent-color: #00ffff;       
+    --dark-color: #1a1a2e;          
+    --text-color: #e0e0e0;         
+    --background-color: #2d2d44;    
+    
+    /* Дополнительные цвета */
+    --emo-pink: #ff1493;
+    --emo-purple: #9370db;
+    --emo-blue: #1e90ff;
+    --emo-green: #00ff7f;
+    
+    /* Размеры */
+    --container-width: 1200px;
+    --spacing-unit: 8px;
+    
+    /* Шрифты */
+    --font-primary: 'Arial', sans-serif;
+    --font-emoji: 'Comic Sans MS', cursive;
+    
+    /* Тени и эффекты */
+    --neon-glow: 0 0 10px currentColor, 0 0 20px currentColor;
+    --emo-shadow: 4px 4px 0px var(--emo-pink);
+}
+
+/* ===== БАЗОВЫЕ СТИЛИ ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-primary);
+    background: linear-gradient(135deg, var(--dark-color), var(--background-color));
+    color: var(--text-color);
+    line-height: 1.6;
+    min-height: 100vh;
+    background-attachment: fixed;
+}
+
+main {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: calc(var(--spacing-unit) * 4);
+    padding-top: 100px;
+}
+
+/* ===== ШАПКА ===== */
+header {
+    background: rgba(45, 45, 68, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 3px solid var(--emo-pink);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: var(--neon-glow);
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    list-style: none;
+    padding: calc(var(--spacing-unit) * 2) 0;
+    flex-wrap: wrap;
+}
+
+nav li {
+    margin: 0 calc(var(--spacing-unit) * 2);
+    position: relative;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: bold;
+    padding: calc(var(--spacing-unit) * 1.5) calc(var(--spacing-unit) * 2);
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    font-size: 0.9em;
+    letter-spacing: 1px;
+    border: 2px solid transparent;
+}
+
+nav a:hover {
+    color: var(--accent-color);
+    background: rgba(255, 107, 157, 0.1);
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
+    box-shadow: var(--neon-glow);
+}
+
+nav a.active {
+    background: var(--primary-color);
+    color: var(--dark-color);
+    border-color: var(--accent-color);
+    box-shadow: var(--neon-glow);
+}
+
+/* ===== ПОДВАЛ ===== */
+footer {
+    background: var(--dark-color);
+    border-top: 3px solid var(--emo-purple);
+    text-align: center;
+    padding: calc(var(--spacing-unit) * 3);
+    margin-top: calc(var(--spacing-unit) * 6);
+    position: relative;
+}
+
+footer::before {
+    content: "🎸 🖤 🎮";
+    display: block;
+    font-size: 1.5em;
+    margin-bottom: var(--spacing-unit);
+}
+
+footer p {
+    color: var(--accent-color);
+    font-weight: bold;
+}
+
+/* ===== ТИПОГРАФИЯ ===== */
+h1 {
+    font-size: 3em;
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: calc(var(--spacing-unit) * 3);
+    text-shadow: var(--neon-glow);
+    font-family: var(--font-emoji);
+    position: relative;
+}
+
+h1::after {
+    content: " 🖤";
+    font-size: 0.8em;
+}
+
+h2 {
+    font-size: 2em;
+    color: var(--accent-color);
+    margin: calc(var(--spacing-unit) * 3) 0 calc(var(--spacing-unit) * 2);
+    border-left: 4px solid var(--emo-pink);
+    padding-left: calc(var(--spacing-unit) * 2);
+    text-shadow: 0 0 5px var(--accent-color);
+}
+
+h3 {
+    font-size: 1.5em;
+    color: var(--emo-green);
+    margin: calc(var(--spacing-unit) * 2) 0 var(--spacing-unit);
+}
+
+p {
+    margin-bottom: calc(var(--spacing-unit) * 2);
+    font-size: 1.1em;
+    line-height: 1.8;
+}
+
+/* ===== ССЫЛКИ ===== */
+a {
+    color: var(--accent-color);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+a:hover {
+    color: var(--primary-color);
+    text-shadow: var(--neon-glow);
+}
+
+a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -2px;
+    left: 0;
+    background: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+a:hover::after {
+    width: 100%;
+}
+
+/* ===== СПИСКИ ===== */
+ul, ol {
+    margin-left: calc(var(--spacing-unit) * 4);
+    margin-bottom: calc(var(--spacing-unit) * 3);
+}
+
+li {
+    margin-bottom: calc(var(--spacing-unit) * 1.5);
+    position: relative;
+}
+
+ul li::before {
+    content: "💫";
+    position: absolute;
+    left: -25px;
+}
+
+ol {
+    counter-reset: emo-counter;
+}
+
+ol li {
+    counter-increment: emo-counter;
+}
+
+ol li::before {
+    content: counter(emo-counter) " 🎯";
+    position: absolute;
+    left: -30px;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+/* ===== ИЗОБРАЖЕНИЯ ===== */
+img {
+    border-radius: 15px;
+    border: 3px solid var(--primary-color);
+    box-shadow: var(--emo-shadow);
+    transition: all 0.3s ease;
+    max-width: 100%;
+    height: auto;
+}
+
+img:hover {
+    transform: scale(1.05) rotate(1deg);
+    box-shadow: 0 0 20px var(--primary-color), 0 0 30px var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+/* ===== ТАБЛИЦЫ ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: calc(var(--spacing-unit) * 3) 0;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+td {
+    padding: calc(var(--spacing-unit) * 2);
+    border-bottom: 1px solid var(--secondary-color);
+    transition: background 0.3s ease;
+}
+
+tr:hover td {
+    background: rgba(255, 107, 157, 0.1);
+}
+
+td:first-child {
+    font-weight: bold;
+    color: var(--primary-color);
+    width: 30%;
+}
+
+/* ===== ФОРМЫ ===== */
+form {
+    background: rgba(255, 255, 255, 0.05);
+    padding: calc(var(--spacing-unit) * 4);
+    border-radius: 15px;
+    border: 2px solid var(--emo-purple);
+}
+
+label {
+    display: block;
+    margin-bottom: var(--spacing-unit);
+    color: var(--accent-color);
+    font-weight: bold;
+}
+
+input, textarea {
+    width: 100%;
+    padding: calc(var(--spacing-unit) * 2);
+    margin-bottom: calc(var(--spacing-unit) * 2);
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid var(--secondary-color);
+    border-radius: 8px;
+    color: var(--text-color);
+    font-size: 1em;
+    transition: all 0.3s ease;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 10px var(--accent-color);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* ===== ХЛЕБНЫЕ КРОШКИ ===== */
+nav[aria-label="Хлебные крошки"] {
+    background: rgba(138, 43, 226, 0.2);
+    padding: calc(var(--spacing-unit) * 2);
+    border-radius: 0 0 15px 15px;
+    margin-bottom: calc(var(--spacing-unit) * 3);
+    border: 1px solid var(--emo-purple);
+}
+
+nav[aria-label="Хлебные крошки"] p {
+    margin: 0;
+    text-align: center;
+}
+
+nav[aria-label="Хлебные крошки"] a {
+    color: var(--emo-green);
+    font-weight: bold;
+}
+
+/* ===== СЕКЦИИ ===== */
+section {
+    background: rgba(255, 255, 255, 0.05);
+    padding: calc(var(--spacing-unit) * 4);
+    margin: calc(var(--spacing-unit) * 4) 0;
+    border-radius: 15px;
+    border: 1px solid var(--primary-color);
+    position: relative;
+    overflow: hidden;
+}
+
+section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color), var(--emo-purple));
+}
+
+section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255, 107, 157, 0.3);
+    transition: all 0.3s ease;
+}

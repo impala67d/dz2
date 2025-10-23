@@ -1,0 +1,289 @@
+/* ===== КОМПОНЕНТ КНОПКИ ===== */
+.btn {
+    display: inline-block;
+    padding: calc(var(--spacing-unit) * 2) calc(var(--spacing-unit) * 4);
+    background: linear-gradient(45deg, var(--primary-color), var(--emo-purple));
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    box-shadow: var(--emo-shadow);
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(255, 107, 157, 0.4);
+    background: linear-gradient(45deg, var(--emo-purple), var(--primary-color));
+}
+
+.btn:active {
+    transform: translateY(0) scale(0.95);
+}
+
+/* ===== КОМПОНЕНТ КАРТОЧКИ ===== */
+.card {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 15px;
+    padding: calc(var(--spacing-unit) * 3);
+    margin: calc(var(--spacing-unit) * 2) 0;
+    border: 2px solid transparent;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.card:hover::before {
+    transform: scaleX(1);
+}
+
+.card:hover {
+    transform: translateY(-8px) rotate(1deg);
+    border-color: var(--accent-color);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3), 0 0 20px var(--primary-color);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* ===== КОМПОНЕНТ АЛЕРТА ===== */
+.alert {
+    padding: calc(var(--spacing-unit) * 3);
+    border-radius: 10px;
+    margin: calc(var(--spacing-unit) * 2) 0;
+    border-left: 5px solid;
+    position: relative;
+    animation: slideIn 0.5s ease;
+}
+
+.alert-info {
+    background: rgba(30, 144, 255, 0.2);
+    border-left-color: var(--emo-blue);
+    color: var(--emo-blue);
+}
+
+.alert-warning {
+    background: rgba(255, 193, 7, 0.2);
+    border-left-color: var(--accent-color);
+    color: var(--accent-color);
+}
+
+.alert-success {
+    background: rgba(0, 255, 127, 0.2);
+    border-left-color: var(--emo-green);
+    color: var(--emo-green);
+}
+
+.alert::before {
+    position: absolute;
+    left: 15px;
+    font-size: 1.2em;
+}
+
+.alert-info::before { content: "💡 "; }
+.alert-warning::before { content: "⚠️ "; }
+.alert-success::before { content: "✅ "; }
+
+/* ===== КОМПОНЕНТ БЕЙДЖА ===== */
+.badge {
+    display: inline-block;
+    padding: calc(var(--spacing-unit) * 0.5) calc(var(--spacing-unit) * 2);
+    background: linear-gradient(45deg, var(--primary-color), var(--emo-purple));
+    color: white;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: bold;
+    margin: 0 calc(var(--spacing-unit) * 0.5);
+    animation: pulse 2s infinite;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+/* ===== КОМПОНЕНТ ПАНЕЛИ ===== */
+.panel {
+    background: rgba(45, 45, 68, 0.8);
+    border: 2px solid var(--secondary-color);
+    border-radius: 10px;
+    margin: calc(var(--spacing-unit) * 3) 0;
+    overflow: hidden;
+}
+
+.panel-header {
+    background: linear-gradient(45deg, var(--primary-color), var(--emo-purple));
+    padding: calc(var(--spacing-unit) * 2);
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.panel-header:hover {
+    background: linear-gradient(45deg, var(--emo-purple), var(--primary-color));
+}
+
+.panel-content {
+    padding: calc(var(--spacing-unit) * 3);
+    display: none;
+}
+
+.panel.active .panel-content {
+    display: block;
+    animation: fadeIn 0.5s ease;
+}
+
+/* ===== АНИМАЦИИ ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 4px 10px rgba(255, 107, 157, 0.5);
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        text-shadow: 0 0 5px currentColor;
+    }
+    50% {
+        text-shadow: 0 0 20px currentColor, 0 0 30px currentColor;
+    }
+}
+
+/* ===== СПЕЦИАЛЬНЫЕ ЭФФЕКТЫ ===== */
+.glow-text {
+    animation: glow 2s ease-in-out infinite;
+}
+
+.emo-rotate {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.emo-rotate:hover {
+    transform: rotate(15deg) scale(1.2);
+}
+
+.neon-border {
+    border: 2px solid var(--accent-color);
+    box-shadow: 0 0 10px var(--accent-color), inset 0 0 10px var(--accent-color);
+    animation: borderPulse 2s infinite;
+}
+
+@keyframes borderPulse {
+    0%, 100% {
+        box-shadow: 0 0 10px var(--accent-color), inset 0 0 10px var(--accent-color);
+    }
+    50% {
+        box-shadow: 0 0 20px var(--accent-color), inset 0 0 20px var(--accent-color);
+    }
+}
+
+/* ===== ЭМО-ДЕКОРАЦИИ ===== */
+.emo-decoration {
+    text-align: center;
+    font-size: 2em;
+    margin: calc(var(--spacing-unit) * 3) 0;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-10px);
+    }
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+/* Hero секция для главной страницы */
+.hero {
+    text-align: center;
+    padding: calc(var(--spacing-unit) * 8) calc(var(--spacing-unit) * 4);
+    background: linear-gradient(135deg, rgba(255,107,157,0.3), rgba(138,43,226,0.3));
+    border-radius: 20px;
+    margin-bottom: calc(var(--spacing-unit) * 6);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="guitar" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><text x="10" y="15" font-family="Arial" font-size="8" fill="rgba(255,255,255,0.1)">🎸</text></pattern></defs><rect width="100" height="100" fill="url(%23guitar)"/></svg>');
+}
+
+.hero h1 {
+    font-size: 4em;
+    margin-bottom: calc(var(--spacing-unit) * 2);
+    position: relative;
+    z-index: 1;
+}
+
+.hero p {
+    font-size: 1.3em;
+    max-width: 600px;
+    margin: 0 auto calc(var(--spacing-unit) * 3);
+    position: relative;
+    z-index: 1;
+}
